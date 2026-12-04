@@ -1,38 +1,57 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { normalizeError } from '../../utils/normalizeError'
 import * as API from '../../api'
+import type {
+  CreateHabitDto,
+  Habit,
+  HabitId,
+  UpdateHabitDto,
+  LoadingError
+} from '../../types'
 
 const HABITS_SLICE_NAME = 'habits'
 
-const initialState = {
+interface HabitState {
+  habits: Habit[]
+  error: LoadingError | null
+  isFetching: boolean
+}
+
+const initialState: HabitState = {
   habits: [],
   error: null,
   isFetching: false
 }
 
-export const getHabitThunk = createAsyncThunk(
-  `${HABITS_SLICE_NAME}/get`,
-  async (_, { rejectWithValue }) => {
-    try {
-      return await API.getHabits()
-    } catch (err) {
-      return rejectWithValue(normalizeError(err))
-    }
+export const getHabitThunk = createAsyncThunk<
+  Habit[],
+  void,
+  { rejectValue: LoadingError }
+>(`${HABITS_SLICE_NAME}/get`, async (_, { rejectWithValue }) => {
+  try {
+    return await API.getHabits()
+  } catch (err) {
+    return rejectWithValue(normalizeError(err))
   }
-)
+})
 
-export const createHabitThunk = createAsyncThunk(
-  `${HABITS_SLICE_NAME}/create`,
-  async (newHabit, { rejectWithValue }) => {
-    try {
-      return await API.createHabit(newHabit)
-    } catch (err) {
-      return rejectWithValue(normalizeError(err))
-    }
+export const createHabitThunk = createAsyncThunk<
+  Habit,
+  CreateHabitDto,
+  { rejectValue: LoadingError }
+>(`${HABITS_SLICE_NAME}/create`, async (newHabit, { rejectWithValue }) => {
+  try {
+    return await API.createHabit(newHabit)
+  } catch (err) {
+    return rejectWithValue(normalizeError(err))
   }
-)
+})
 
-export const updateHabitThunk = createAsyncThunk(
+export const updateHabitThunk = createAsyncThunk<
+  Habit,
+  { id: HabitId; updatedHabit: UpdateHabitDto },
+  { rejectValue: LoadingError }
+>(
   `${HABITS_SLICE_NAME}/update`,
   async ({ id, updatedHabit }, { rejectWithValue }) => {
     try {
@@ -43,17 +62,18 @@ export const updateHabitThunk = createAsyncThunk(
   }
 )
 
-export const deleteHabitThunk = createAsyncThunk(
-  `${HABITS_SLICE_NAME}/delete`,
-  async (id, { rejectWithValue }) => {
-    try {
-      await API.deleteHabit(id)
-      return id
-    } catch (err) {
-      return rejectWithValue(normalizeError(err))
-    }
+export const deleteHabitThunk = createAsyncThunk<
+  HabitId,
+  { id: HabitId },
+  { rejectValue: LoadingError }
+>(`${HABITS_SLICE_NAME}/delete`, async ({ id }, { rejectWithValue }) => {
+  try {
+    await API.deleteHabit(id)
+    return id
+  } catch (err) {
+    return rejectWithValue(normalizeError(err))
   }
-)
+})
 
 const habitsSlice = createSlice({
   name: HABITS_SLICE_NAME,
