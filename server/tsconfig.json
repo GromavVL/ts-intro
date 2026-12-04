@@ -1,0 +1,30 @@
+{
+  "include": ["src/**/*"], // Компілювати файли тільки з src
+  "exclude": ["src/node_modules", "dist"],
+  "compilerOptions": {
+    /* JavaScript output */
+    "target": "ES2022", // Версія JS після компіляції
+    "module": "commonjs", // Генерувати CommonJS модулі
+
+    /* Modules */
+    "moduleDetection": "force", // Ізолює кожен файл як окремий модуль
+    "esModuleInterop": true, // Дозволяє сучасний "import" для CommonJS пакетів
+
+    /* Project structure */
+    "rootDir": "./src", // Папка з TS-кодом
+    "outDir": "./dist", // Куди складати скомпільований JS
+
+    /* Type checking */
+    "strict": true, // Сувора типізація
+    "types": ["node"], // Типи Node.js (require, process, fs...)
+
+    /* Build behavior */
+    "skipLibCheck": true, // Не перевіряти типи всередині бібліотек
+    "sourceMap": true, // Source maps для дебагу
+    // "noEmitOnError": true, // Не генерувати JS при помилках TS
+
+    /* Code quality */
+    "noUnusedLocals": true, // Помилка для невикористаних змінних і функцій
+    "noUnusedParameters": true // Помилка для невикористаних параметрів функцій
+  }
+}
