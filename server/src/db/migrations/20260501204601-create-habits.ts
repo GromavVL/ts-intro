@@ -1,9 +1,9 @@
 'use strict'
 
-const { HABIT_FREQUENCIES } = require('../../constants')
+import { HABIT_FREQUENCIES } from '../../constants'
 
 /** @type {import('sequelize-cli').Migration} */
-module.exports = {
+export default {
   async up (queryInterface, Sequelize) {
     await queryInterface.createTable('habits', {
       id: {

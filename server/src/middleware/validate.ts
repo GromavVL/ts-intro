@@ -1,10 +1,10 @@
-const createHttpError = require('http-errors')
-const {
+import createHttpError from 'http-errors'
+import {
   HABIT_SCHEMA_ON_CREATE,
   HABIT_SCHEMA_ON_UPDATE
-} = require('../utils/validationSchemas')
+} from '../utils/validationSchemas'
 
-module.exports.validateHabitOnCreate = async (req, res, next) => {
+export const validateHabitOnCreate = async (req, res, next) => {
   const { body } = req
   try {
     const validatedHabit = await HABIT_SCHEMA_ON_CREATE.validate(body)
@@ -15,7 +15,7 @@ module.exports.validateHabitOnCreate = async (req, res, next) => {
   }
 }
 
-module.exports.validateHabitOnUpdate = async (req, res, next) => {
+export const validateHabitOnUpdate = async (req, res, next) => {
   const { body } = req
   try {
     const validatedHabit = await HABIT_SCHEMA_ON_UPDATE.validate(body)

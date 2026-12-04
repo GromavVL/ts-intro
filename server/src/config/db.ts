@@ -1,4 +1,4 @@
-module.exports = {
+const config = {
   development: {
     username: process.env.DB_USER ?? 'postgres',
     password: process.env.DB_PASSWORD ?? 'admin',
@@ -23,3 +23,5 @@ module.exports = {
     dialect: 'mysql'
   }
 }
+
+export default config

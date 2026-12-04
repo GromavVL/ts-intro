@@ -1,7 +1,7 @@
-const express = require('express')
-const cors = require('cors')
-const { errorHandlers } = require('./middleware')
-const router = require('./routes')
+import express from 'express'
+import cors from 'cors'
+import { errorHandler } from './middleware/errorHandlers'
+import router from './routes/index'
 
 const app = express()
 
@@ -12,6 +12,6 @@ app.use(express.json())
 
 app.use('/api', router)
 
-app.use(errorHandlers.errorHandler)
+app.use(errorHandler)
 
-module.exports = app
+export default app

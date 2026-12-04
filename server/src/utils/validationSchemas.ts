@@ -1,7 +1,7 @@
-const yup = require('yup')
-const { HABIT_FREQUENCIES } = require('../constants')
+import * as yup from 'yup'
+import { HABIT_FREQUENCIES } from '../constants'
 
-module.exports.HABIT_SCHEMA_ON_CREATE = yup.object({
+export const HABIT_SCHEMA_ON_CREATE = yup.object({
   title: yup
     .string()
     .trim()
@@ -15,7 +15,7 @@ module.exports.HABIT_SCHEMA_ON_CREATE = yup.object({
   isActive: yup.boolean().required()
 })
 
-module.exports.HABIT_SCHEMA_ON_UPDATE = yup.object({
+export const HABIT_SCHEMA_ON_UPDATE = yup.object({
   title: yup
     .string()
     .trim()

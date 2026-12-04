@@ -1,8 +1,8 @@
-const { Router } = require('express')
-const habitsRouter = require('./habitsRouter')
+import { Router } from 'express'
+import habitsRouter from './habitsRouter'
 
 const router = Router()
 
 router.use('/habits', habitsRouter)
 
-module.exports = router
+export default router

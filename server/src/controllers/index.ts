@@ -1,1 +1,1 @@
-module.exports.habitsController = require('./habitsController')
+export * as habitsController from './habitsController'

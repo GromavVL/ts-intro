@@ -1,18 +1,18 @@
-const { Router } = require('express')
-const { habitsController } = require('../controllers')
-const { validate } = require('../middleware')
+import { Router } from 'express'
+import * as habitsController from '../controllers/habitsController'
+import { validateHabitOnCreate, validateHabitOnUpdate } from '../middleware/validate'
 
 const habitsRouter = Router()
 
 habitsRouter
   .route('/')
-  .post(validate.validateHabitOnCreate, habitsController.createHabit)
+  .post(validateHabitOnCreate, habitsController.createHabit)
   .get(habitsController.getHabits)
 
 habitsRouter
   .route('/:habitId')
   .get(habitsController.getHabitById)
-  .patch(validate.validateHabitOnUpdate, habitsController.updateHabitById)
+  .patch(validateHabitOnUpdate, habitsController.updateHabitById)
   .delete(habitsController.deleteHabitById)
 
-module.exports = habitsRouter
+export default habitsRouter

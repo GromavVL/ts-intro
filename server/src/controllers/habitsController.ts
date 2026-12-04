@@ -1,8 +1,7 @@
-const path = require('node:path')
-const createHttpError = require('http-errors')
-const { Habit } = require('./../db/models')
+import createHttpError from 'http-errors'
+import { Habit } from '../db/models'
 
-module.exports.createHabit = async (req, res, next) => {
+export const createHabit = async (req, res, next) => {
   const { body } = req
 
   try {
@@ -14,7 +13,7 @@ module.exports.createHabit = async (req, res, next) => {
   }
 }
 
-module.exports.getHabits = async (req, res, next) => {
+export const getHabits = async (req, res, next) => {
   const {
     query: { page = 1, results = 10 }
   } = req
@@ -35,7 +34,7 @@ module.exports.getHabits = async (req, res, next) => {
   }
 }
 
-module.exports.getHabitById = async (req, res, next) => {
+export const getHabitById = async (req, res, next) => {
   const {
     params: { habitId }
   } = req
@@ -55,7 +54,7 @@ module.exports.getHabitById = async (req, res, next) => {
   }
 }
 
-module.exports.updateHabitById = async (req, res, next) => {
+export const updateHabitById = async (req, res, next) => {
   const {
     body,
     params: { habitId }
@@ -77,7 +76,7 @@ module.exports.updateHabitById = async (req, res, next) => {
   }
 }
 
-module.exports.deleteHabitById = async (req, res, next) => {
+export const deleteHabitById = async (req, res, next) => {
   const {
     params: { habitId }
   } = req

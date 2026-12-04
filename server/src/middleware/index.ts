@@ -1,2 +1,2 @@
-module.exports.errorHandlers = require('./errorHandlers')
-module.exports.validate = require('./validate')
+export { errorHandler } from './errorHandlers'
+export { validateHabitOnCreate, validateHabitOnUpdate } from './validate'

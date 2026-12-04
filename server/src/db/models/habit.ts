@@ -1,7 +1,7 @@
-const { Model } = require('sequelize')
-const { HABIT_FREQUENCIES } = require('../../constants')
+import { Model } from 'sequelize'
+import { HABIT_FREQUENCIES } from '../../constants'
 
-module.exports = (sequelize, DataTypes) => {
+export default (sequelize, DataTypes) => {
   class Habit extends Model {}
 
   Habit.init(
